@@ -14,8 +14,8 @@ This fork adds a native Android camera for VFX work to [Anomaly's Witness](https
 To build from a terminal with the Android SDK and JDK configured, run
 
 ```sh
-git clone https://github.com/austin-thesing/witness.git
-cd witness/android
+git clone https://github.com/austin-thesing/witness-android.git
+cd witness-android/android
 ./gradlew assembleDebug testDebugUnitTest
 python3 -B -m unittest discover -s tools
 ```
