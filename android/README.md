@@ -8,7 +8,7 @@ An unofficial native Android port of [Anomaly's Witness](https://github.com/anom
 2. Allow camera access. Tap the slate at the top to set scene, shot, take and notes. The take number advances after a video is saved.
 3. Choose **Take**. **Standard** offers selectable resolution, frame rate and codec. **+ Depth** and **+ Face** pair H.264 video with tracking from the same ARCore session. The microphone button switches between sound and silent capture. After allowing microphone access for the first time, press record again when ready.
 4. Press record, add a flag for each marker, then press stop. Keep the app in the foreground. Switching apps ends capture. Wait for saving to finish.
-5. Tap the folder, select the take, check its health and choose **Export ZIP**. Save to a location you control. The ZIP contains one `.witness` folder.
+5. Tap the folder, select the take, check its health and choose **Export ZIP** (or tap the Wi-Fi button in the library bar to transfer over local Wi-Fi). Save to a location you control. The `.zip` contains one `.witness` folder.
 
 Each capture creates a separate bundle. Recordings are kept in app-private storage until exported. Uninstalling the app or clearing its storage removes local recordings. Export anything needed before doing either.
 
@@ -66,7 +66,7 @@ This implementation follows the [Witness 2.1 format](https://github.com/anomalyc
 Validate the ZIP or an extracted directory with Python 3. The checker reads the manifest and metadata without decoding video.
 
 ```sh
-python3 tools/check_bundle.py "/path/to/recording.witness.zip"
+python3 tools/check_bundle.py "/path/to/recording.zip"
 python3 tools/witness_blender.py "/path/to/scan.witness" -o import_witness.py
 python3 tools/witness_face.py "/path/to/selfie.witness" -o import_face.py
 ```
@@ -88,8 +88,8 @@ The APK is generated at `app/build/outputs/apk/debug/app-debug.apk`. For a USB i
 
 ## Scope and privacy
 
-This port omits dual-camera recording, Apple Log, ProRes, LiDAR and TrueDepth workflows, solid room meshes, facial blendshapes, stitched HDRI, spatial sound, teleprompter, Wi-Fi offload and the full suite of app export packs. Full interoperability with iOS readers has not been verified.
+This port omits dual-camera recording, Apple Log, ProRes, LiDAR and TrueDepth workflows, solid room meshes, facial blendshapes, stitched HDRI, spatial sound, teleprompter and the full suite of app export packs. Full interoperability with iOS readers has not been verified.
 
-Witness requests camera and microphone access. There is no account, analytics SDK, internet permission or location request in this build. Scan and tracked takes use Google Play Services for AR, which is governed by the [Google Privacy Policy](https://policies.google.com/privacy). The Android file picker can save your export to a cloud provider if you choose one. Check recordings for sensitive footage, audio, motion, room and face geometry before sharing.
+Witness requests camera and microphone access. There is no account, analytics SDK or location request in this build. Network permissions are used only when you start the local Wi-Fi transfer server in Library (nothing listens on the network until you tap Start server, and closing the transfer sheet stops it). Scan and tracked takes use Google Play Services for AR, which is governed by the [Google Privacy Policy](https://policies.google.com/privacy). The Android file picker can save your export to a cloud provider if you choose one. Check recordings for sensitive footage, audio, motion, room and face geometry before sharing.
 
 See [LICENSE](LICENSE) for attribution and terms.

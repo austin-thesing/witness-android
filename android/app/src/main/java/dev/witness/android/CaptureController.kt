@@ -93,6 +93,7 @@ class CaptureController(private val context: Context) {
     private val io = Handler(thread.looper)
     private val main = Handler(Looper.getMainLooper())
     private var bundle: Recording? = null
+    val activeBundle: File? get() = bundle?.directory
     private var audio: SoundRecorder? = null
     private var motion: MotionRecorder? = null
     private var scanning: ScanRenderer? = null

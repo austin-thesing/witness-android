@@ -45,7 +45,7 @@ fun bytes(value: Long) = when {
 }
 
 @Composable
-fun Library(root: File, selectedDir: File? = null, close: () -> Unit) {
+fun Library(root: File, selectedDir: File? = null, activeBundle: () -> File? = { null }, close: () -> Unit) {
     var revision by remember { mutableIntStateOf(0) }
     val entries by produceState<List<Entry>?>(null, revision) { value = withContext(Dispatchers.IO) { readLibrary(root) } }
     var current by remember { mutableStateOf<Entry?>(null) }
@@ -53,6 +53,7 @@ fun Library(root: File, selectedDir: File? = null, close: () -> Unit) {
         if (selectedDir != null && revision == 0) current = entries?.find { it.dir == selectedDir }
     }
     var confirm by remember { mutableStateOf(false) }
+    var offload by remember { mutableStateOf(false) }
     var progress by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
@@ -80,6 +81,7 @@ fun Library(root: File, selectedDir: File? = null, close: () -> Unit) {
             Tool(Icons.AutoMirrored.Outlined.ArrowBack, "Back", !progress, onClick = back)
             Text(current?.title ?: "Library", Modifier.weight(1f).padding(start = 6.dp), fontSize = 21.sp,
                 fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Tool(Icons.Outlined.Wifi, "Local transfer", !progress, active = offload) { offload = true }
             if (current != null) Tool(Icons.Outlined.Delete, "Delete recording", !progress) { confirm = true }
         }
         HorizontalDivider(color = Line)
@@ -91,7 +93,7 @@ fun Library(root: File, selectedDir: File? = null, close: () -> Unit) {
                     EntryDetails(item)
                 }
                 message?.let { Text(it, Modifier.padding(horizontal = 18.dp), color = Muted) }
-                Button({ export.launch(item.dir.name + ".zip") },
+                Button({ export.launch(item.dir.zipFileName()) },
                     Modifier.fillMaxWidth().padding(16.dp).height(50.dp), enabled = !progress) {
                     Icon(Icons.Outlined.FileDownload, null)
                     Spacer(Modifier.width(8.dp))
@@ -138,6 +140,9 @@ fun Library(root: File, selectedDir: File? = null, close: () -> Unit) {
                     }
                 }) { Text("Delete", color = Tally) }
             }, dismissButton = { TextButton({ confirm = false }) { Text("Cancel") } })
+    }
+    if (offload) {
+        OffloadSheet(root = root, activeBundle = activeBundle, dismiss = { offload = false })
     }
 }
 

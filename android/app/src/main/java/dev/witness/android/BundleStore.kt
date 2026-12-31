@@ -58,6 +58,8 @@ fun File.writeManifest() {
         .put("total_bytes", total).put("files", files))
 }
 
+fun File.zipFileName() = "${name.removeSuffix(".witness")}.zip"
+
 fun File.exportZip(output: OutputStream) {
     ZipOutputStream(output.buffered(256 * 1024)).use { zip ->
         bundleFiles().sortedBy { it.path }.forEach { file ->

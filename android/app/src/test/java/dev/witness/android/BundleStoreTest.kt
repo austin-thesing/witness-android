@@ -27,6 +27,12 @@ class BundleStoreTest {
         assertEquals("No depth maps saved", issueLabel("No depth samples were available"))
     }
 
+    @Test fun zipFileNameStripsWitnessSuffix() {
+        assertEquals("2026-12-31 16.20.08.123.zip", File("2026-12-31 16.20.08.123.witness").zipFileName())
+        assertEquals("Test.zip", File("Test.witness").zipFileName())
+        assertEquals("clip.zip", File("clip").zipFileName())
+    }
+
     @Test fun exportHasOneRootAndMatchesManifest() {
         val dir = temp.newFolder("Test.witness")
         File(dir, "take").mkdirs()

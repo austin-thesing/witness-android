@@ -172,7 +172,7 @@ class MainActivity : ComponentActivity() {
 
         Box(Modifier.fillMaxSize().safeDrawingPadding()) {
             if (library) {
-                Library(c.root, review) { library = false; review = null }
+                Library(c.root, review, { c.activeBundle }) { library = false; review = null }
                 return@Box
             }
             val stage: @Composable () -> Unit = {
